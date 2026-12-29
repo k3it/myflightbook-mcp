@@ -1,0 +1,35 @@
+{
+  "name": "myflightbook-logbook",
+  "displayName": "MyFlightbook Logbook (unofficial)",
+  "version": "0.1.2",
+  "description": "Search your MyFlightbook pilot logbook, check totals and currency, and add or edit flights (unofficial)",
+  "author": {
+    "name": "k3it",
+    "url": "https://github.com/k3it"
+  },
+  "homepage": "https://github.com/k3it/myflightbook-mcp",
+  "repository": "https://github.com/k3it/myflightbook-mcp",
+  "license": "MIT",
+  "userConfig": {
+    "client_id": {
+      "type": "string",
+      "title": "MyFlightbook OAuth client ID",
+      "description": "Register a public (PKCE) client once at https://myflightbook.com/logbook/mvc/oAuth with callback https://127.0.0.1:8377/callback. See the README.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Client secret (optional)",
+      "description": "Only if you registered a client with a secret instead of a public client",
+      "sensitive": true,
+      "required": false
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only",
+      "description": "Hide all tools that change the logbook, and ask MyFlightbook for read access only",
+      "default": false,
+      "required": false
+    }
+  }
+}

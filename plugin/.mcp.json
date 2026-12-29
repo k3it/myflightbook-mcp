@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "myflightbook": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "MYFLIGHTBOOK_CLIENT_ID": "${user_config.client_id}",
+        "MYFLIGHTBOOK_CLIENT_SECRET": "${user_config.client_secret}",
+        "MYFLIGHTBOOK_READ_ONLY": "${user_config.read_only}"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "myflightbook-mcp",
+  "version": "0.1.2",
+  "description": "MCP server for MyFlightbook: search your pilot logbook, check totals and currency, add and edit flights",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "prepare": "tsc",
+    "test": "tsc && node --test test/*.test.mjs",
+    "build:bundles": "node scripts/build-bundles.mjs"
+  },
+  "keywords": ["mcp", "myflightbook", "aviation", "logbook", "pilot"],
+  "author": "k3it",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "type": "module",
+  "bin": { "myflightbook-mcp": "dist/index.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=18.17" },
+  "repository": { "type": "git", "url": "https://github.com/k3it/myflightbook-mcp" },
+  "mcpName": "io.github.k3it/myflightbook-mcp"
+}

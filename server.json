@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.k3it/myflightbook-mcp",
+  "title": "MyFlightbook Logbook (unofficial)",
+  "description": "Unofficial: search your pilot logbook, check totals and currency, add and edit flights",
+  "repository": {
+    "url": "https://github.com/k3it/myflightbook-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "myflightbook-mcp",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MYFLIGHTBOOK_CLIENT_ID",
+          "description": "OAuth client ID registered at MyFlightbook",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "MYFLIGHTBOOK_CLIENT_SECRET",
+          "description": "Only for a client registered with a secret",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "MYFLIGHTBOOK_READ_ONLY",
+          "description": "Set to 1 to hide all tools that change the logbook",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

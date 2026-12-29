@@ -1,0 +1,14 @@
+{
+  "name": "myflightbook",
+  "owner": {
+    "name": "k3it"
+  },
+  "plugins": [
+    {
+      "name": "myflightbook-logbook",
+      "source": "./plugin",
+      "description": "Search your MyFlightbook pilot logbook, check totals and currency, and add or edit flights (unofficial)"
+    }
+  ],
+  "description": "Community MyFlightbook plugin (unofficial)"
+}

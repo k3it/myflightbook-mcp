@@ -1,0 +1,164 @@
+{
+  "manifest_version": "0.3",
+  "name": "myflightbook-mcp",
+  "display_name": "MyFlightbook Logbook (unofficial)",
+  "version": "0.1.2",
+  "description": "Search your MyFlightbook pilot logbook, check totals and currency, and add or edit flights (unofficial)",
+  "long_description": "Unofficial community extension for MyFlightbook. Not made or endorsed by MyFlightbook LLC. Needs your own MyFlightbook account and an OAuth client ID, which is free to register.",
+  "author": {
+    "name": "k3it",
+    "url": "https://github.com/k3it"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/k3it/myflightbook-mcp"
+  },
+  "homepage": "https://github.com/k3it/myflightbook-mcp",
+  "documentation": "https://github.com/k3it/myflightbook-mcp#readme",
+  "support": "https://github.com/k3it/myflightbook-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "myflightbook",
+    "aviation",
+    "logbook",
+    "pilot",
+    "currency"
+  ],
+  "privacy_policies": [
+    "https://github.com/k3it/myflightbook-mcp#privacy-policy"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "MYFLIGHTBOOK_CLIENT_ID": "${user_config.client_id}",
+        "MYFLIGHTBOOK_CLIENT_SECRET": "${user_config.client_secret}",
+        "MYFLIGHTBOOK_READ_ONLY": "${user_config.read_only}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "myflightbook_sign_in",
+      "description": "Sign in to MyFlightbook"
+    },
+    {
+      "name": "myflightbook_status",
+      "description": "Check the sign-in"
+    },
+    {
+      "name": "myflightbook_sign_out",
+      "description": "Revoke access and sign out"
+    },
+    {
+      "name": "myflightbook_list_flights",
+      "description": "Search flights"
+    },
+    {
+      "name": "myflightbook_get_flight",
+      "description": "Get one flight"
+    },
+    {
+      "name": "myflightbook_get_totals",
+      "description": "Get flight totals"
+    },
+    {
+      "name": "myflightbook_get_currency",
+      "description": "Get pilot currency"
+    },
+    {
+      "name": "myflightbook_list_aircraft",
+      "description": "List aircraft"
+    },
+    {
+      "name": "myflightbook_find_models",
+      "description": "Find aircraft models"
+    },
+    {
+      "name": "myflightbook_list_property_types",
+      "description": "List flight property types"
+    },
+    {
+      "name": "myflightbook_list_visited_airports",
+      "description": "List visited airports"
+    },
+    {
+      "name": "myflightbook_list_pending_flights",
+      "description": "List pending flights"
+    },
+    {
+      "name": "myflightbook_check_flight",
+      "description": "Check a flight for mistakes"
+    },
+    {
+      "name": "myflightbook_download_flight_path",
+      "description": "Save a flight path as GPX"
+    },
+    {
+      "name": "myflightbook_add_flight",
+      "description": "Add a flight"
+    },
+    {
+      "name": "myflightbook_update_flight",
+      "description": "Change a flight"
+    },
+    {
+      "name": "myflightbook_delete_flight",
+      "description": "Delete a flight"
+    },
+    {
+      "name": "myflightbook_update_pending_flight",
+      "description": "Change a pending flight"
+    },
+    {
+      "name": "myflightbook_commit_pending_flight",
+      "description": "Commit a pending flight"
+    },
+    {
+      "name": "myflightbook_delete_pending_flight",
+      "description": "Delete a pending flight"
+    },
+    {
+      "name": "myflightbook_add_aircraft",
+      "description": "Add an aircraft"
+    }
+  ],
+  "user_config": {
+    "client_id": {
+      "type": "string",
+      "title": "MyFlightbook OAuth client ID",
+      "description": "Register a public (PKCE) client once at https://myflightbook.com/logbook/mvc/oAuth with callback https://127.0.0.1:8377/callback. See the README.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Client secret (optional)",
+      "description": "Only if you registered a client with a secret instead of a public client",
+      "sensitive": true,
+      "required": false
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only",
+      "description": "Hide all tools that change the logbook, and ask MyFlightbook for read access only",
+      "default": false,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.17"
+    }
+  }
+}
