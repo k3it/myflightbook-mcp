@@ -49,7 +49,7 @@ Sign in to MyFlightbook, open <https://myflightbook.com/logbook/mvc/oAuth>, choo
 | Field | Value |
 | --- | --- |
 | Client ID | A name of your own that nobody else uses, for example `mcp-yourname` (45 characters at most) |
-| Client Secret | Tick **Create as a public client, using PKCE** instead |
+| Client Secret | Make up your own random string |
 | Client Name | What the approval page will show, for example `Claude logbook` |
 | Callback URL(s) | `https://127.0.0.1:8377/callback` |
 | Requested Scopes | Retrieve your flying currency, flying totals, flights, aircraft and visited airports. To let Claude make changes, also Add/Modify flights and Add/Modify aircraft |
@@ -58,7 +58,7 @@ Enter the callback exactly as shown, with `https`. MyFlightbook refuses `http` o
 
 ### 2. Install
 
-**Claude Desktop extension.** Download `myflightbook-mcp.mcpb` from the [latest release](https://github.com/k3it/myflightbook-mcp/releases/latest), double-click it, and enter your client ID.
+**Claude Desktop extension.** Download `myflightbook-mcp.mcpb` from the [latest release](https://github.com/k3it/myflightbook-mcp/releases/latest), double-click it, and enter your client ID and secret.
 
 **Claude Code plugin.**
 
@@ -107,7 +107,7 @@ If MyFlightbook says the redirect URI is not registered, the callback registered
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `MYFLIGHTBOOK_CLIENT_ID` | (required) | Your OAuth client ID |
-| `MYFLIGHTBOOK_CLIENT_SECRET` | none | Only for a client registered with a secret |
+| `MYFLIGHTBOOK_CLIENT_SECRET` | Your secret string |
 | `MYFLIGHTBOOK_READ_ONLY` | off | `1` hides all write tools and asks for read access only |
 | `MYFLIGHTBOOK_REDIRECT_URI` | `https://127.0.0.1:8377/callback` | Must match the registered callback exactly |
 | `MYFLIGHTBOOK_TOKEN_FILE` | `~/.myflightbook-mcp/token.json` | Where the sign-in is kept |
@@ -116,11 +116,11 @@ If MyFlightbook says the redirect URI is not registered, the callback registered
 
 ## Example prompts
 
-- "Am I current to take passengers at night? What about instruments?"
-- "How many hours of tailwheel PIC do I have, and how many in the last 12 months?"
+- "Check my logs and create a stunning visual recap."
+- "Find something useful in my logs that I may have missed"
 - "Log today's flight: N12345, KDEN to KASE and back, 2.4 total, all PIC and cross-country, 2 full-stop day landings."
 - "Go through my pending flights, show me each one, and commit the ones I confirm."
-- "Which flights from 2026 have night time but no night landings?"
+- "Check my GPS tracks and tell me how much time I spend on the ground"
 - "Compare my FlySto logs from December with MyFlightbook and list flights I haven't logged." (with [flysto-mcp](https://github.com/k3it/flysto-mcp))
 
 ## Notes
