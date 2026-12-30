@@ -4,8 +4,6 @@ An [MCP](https://modelcontextprotocol.io) server for [MyFlightbook](https://myfl
 
 **Unofficial.** This is a community project, not made or endorsed by MyFlightbook LLC. Sister project: [flysto-mcp](https://github.com/k3it/flysto-mcp).
 
-Status: v0.1, early. It is tested against a local mock written from MyFlightbook's [open-source server](https://github.com/ericberman/MyFlightbookWeb). The live site publishes the same sign-in endpoints, but signing in and using a real logbook have not been tested yet. Keep a backup of your logbook (MyFlightbook can download it as CSV) before letting any tool write to it.
-
 ## Tools
 
 Read
